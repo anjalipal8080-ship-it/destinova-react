@@ -1,8 +1,13 @@
 // src/App.jsx
 import "./index.css";
 import { useState, useEffect } from "react";
+import Auth from "./components/Auth";
 
 function App() {
+  // Authentication state
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState(null);
+
   // Chatbot state
   const [chatOpen, setChatOpen] = useState(false);
   const [messages, setMessages] = useState([
@@ -59,6 +64,18 @@ function App() {
   useEffect(() => {
     // Here you can initialize Google Maps if you want
   }, []);
+
+  // Handle authentication
+  const handleAuthenticated = (authData) => {
+    setIsAuthenticated(true);
+    setUser(authData);
+    console.log("User authenticated:", authData);
+  };
+
+  // Show Auth component if not authenticated
+  if (!isAuthenticated) {
+    return <Auth onAuthenticated={handleAuthenticated} />;
+  }
 
   return (
     <div className="App">
